@@ -3,182 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIM C Digital</title>
+<title>Dompet Dokumen - SIM C</title>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; background: #e9e9e9; padding: 14px; }
-  .header-top { text-align: center; margin-bottom: 12px; }
-  .header-top h1 { font-size: 18px; color: #222; }
-  .header-top p { font-size: 12px; color: #666; }
-
-  /* KARTU MIRIP SIM ASLI */
-  .sim {
-    max-width: 430px; margin: 0 auto; background: #f8f8f8;
-    border-radius: 14px; overflow: hidden;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.25);
-    border: 1px solid #ddd;
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #1a1a1a; padding: 16px; }
+  .header { text-align: center; margin-bottom: 16px; }
+  .header h1 { font-size: 20px; color: #0b3d91; }
+  .header p { font-size: 13px; color: #666; margin-top: 4px; }
+  
+  .sim-card { 
+    background: linear-gradient(135deg, #0b3d91, #1a6fd4); 
+    color: white; border-radius: 18px; padding: 18px; 
+    max-width: 420px; margin: 0 auto; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative; overflow: hidden;
   }
-  .sim-head {
-    background: #e83a3a; color: white; padding: 12px 14px;
-    display: flex; justify-content: space-between; align-items: flex-start;
-  }
-  .sim-head .left { font-weight: 900; line-height: 1; }
-  .sim-head .left .indo { font-size: 26px; letter-spacing: 1px; }
-  .sim-head .left .surat { font-size: 11px; color: #ffe0e0; margin-top: 3px; letter-spacing: 0.5px; }
-  .sim-head .right { text-align: right; }
-  .sim-head .right .drive { font-size: 10px; letter-spacing: 1px; opacity: 0.9; }
-  .sim-head .right .hurufC { font-size: 48px; font-weight: 900; line-height: 1; margin-top: 2px; }
+  .sim-card::after { content: "SIM C"; position: absolute; right: 14px; top: 10px; font-size: 42px; font-weight: 900; opacity: 0.15; letter-spacing: 2px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; }
+  .top-row span { font-size: 11px; letter-spacing: 1px; background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; }
+  .sim-card h2 { font-size: 18px; margin: 14px 0 2px; }
+  .sim-card p.sub { font-size: 12px; opacity: 0.85; }
+  
+  .photo-box { background: white; border-radius: 12px; padding: 8px; margin-top: 14px; }
+  .photo-box img { width: 100%; border-radius: 8px; display: none; max-height: 260px; object-fit: cover; }
+  .photo-box .empty { color: #888; font-size: 13px; padding: 28px 10px; text-align: center; }
+  
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .info div { background: rgba(255,255,255,0.15); padding: 10px; border-radius: 10px; }
+  .info label { font-size: 10px; opacity: 0.8; display: block; }
+  .info b { font-size: 14px; display: block; margin-top: 2px; }
+  .info .full { grid-column: span 2; }
 
-  .sim-body { padding: 14px; display: flex; gap: 12px; }
-  .foto-area { width: 105px; flex-shrink: 0; }
-  .foto-area img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; border: 1px solid #ccc; display: none; }
-  .foto-area .kosong { width: 100%; height: 130px; background: #eee; border: 1px dashed #bbb; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; color: #888; padding: 8px; }
-  .data-area { flex: 1; }
-  .nomor { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 8px; }
-  .field { margin-bottom: 7px; }
-  .field label { font-size: 9px; color: #666; display: block; }
-  .field b { font-size: 12.5px; display: block; line-height: 1.3; }
-  .row2 { display: flex; gap: 10px; }
-  .row2 .field { flex: 1; }
-
-  .sim-foot { padding: 0 14px 14px; display: flex; justify-content: space-between; align-items: flex-end; }
-  .sim-foot .kecil { font-size: 10px; color: #666; }
-  .sim-foot .kecil b { font-size: 12px; color: #222; display: block; }
-  .sim-foot .berlaku { text-align: right; }
-  .sim-foot .berlaku b { font-size: 13px; }
-
-  .form { max-width: 430px; margin: 14px auto; background: white; padding: 14px; border-radius: 14px; }
-  .form label { font-size: 12px; font-weight: 700; }
-  .form input { width: 100%; padding: 10px; margin: 5px 0 10px; border: 1px solid #ddd; border-radius: 9px; font-size: 14px; }
-  .btn { width: 100%; max-width: 430px; margin: 8px auto 0; display: block; padding: 13px; border-radius: 12px; border: none; font-weight: 700; font-size: 15px; cursor: pointer; }
-  .btn-merah { background: #e83a3a; color: white; }
-  .btn-putih { background: white; color: #333; border: 1px solid #ddd; }
-  .btn-hijau { background: #0b3d91; color: white; }
-  .note { max-width: 430px; margin: 12px auto; background: #fff8e1; border: 1px solid #ffe082; padding: 11px; border-radius: 10px; font-size: 12px; line-height: 1.5; color: #5d4037; }
-  input[type=file]{ display:none; }
+  .btn { width: 100%; max-width: 420px; margin: 10px auto 0; display: block; padding: 13px; border-radius: 12px; border: none; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-blue { background: #0b3d91; color: white; }
+  .btn-white { background: white; color: #333; border: 1px solid #ddd; }
+  .btn-red { background: #fff0f0; color: #d00; border: 1px solid #ffcccc; }
+  
+  .note { max-width: 420px; margin: 14px auto; background: #fff8e1; border: 1px solid #ffe082; padding: 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.5; color: #5d4037; }
+  .footer { text-align: center; font-size: 11px; color: #999; margin-top: 12px; }
+  input[type="file"] { display: none; }
+  input[type="text"] { width: 100%; padding: 11px; border: 1px solid #ddd; border-radius: 10px; margin-top: 6px; font-size: 14px; }
+  .form-box { max-width: 420px; margin: 14px auto; background: white; padding: 14px; border-radius: 14px; }
+  .form-box label { font-size: 12px; font-weight: 700; color: #333; }
 </style>
 </head>
 <body>
 
-<div class="header-top">
-  <h1>SALINAN SIM C</h1>
-  <p>Untuk ditunjukkan saat pemeriksaan - Data hanya tersimpan di perangkat ini</p>
+<div class="header">
+  <h1>DOMPET DOKUMEN DIGITAL</h1>
+  <p>Salinan Dokumen Pribadi - Untuk Ditunjukkan Saat Pemeriksaan</p>
 </div>
 
-<div class="sim">
-  <div class="sim-head">
-    <div class="left">
-      <div class="indo">INDONESIA</div>
-      <div class="surat">SURAT IZIN MENGEMUDI</div>
-    </div>
-    <div class="right">
-      <div class="drive">DRIVING LICENSE</div>
-      <div class="hurufC">C</div>
-      <div style="font-size:10px;">Sepeda Motor &lt;= 250 CC</div>
-    </div>
+<div class="sim-card">
+  <div class="top-row">
+    <span>🇮🇩 REPUBLIK INDONESIA</span>
+    <span>SURAT IZIN MENGEMUDI</span>
+  </div>
+  <h2>SIM C</h2>
+  <p class="sub">Surat Izin Mengemudi Kendaraan Roda Dua</p>
+
+  <div class="photo-box">
+    <img id="fotoSIM" alt="Foto SIM C">
+    <div class="empty" id="emptyText">Belum ada foto SIM.<br>Silakan tambahkan foto bagian depan SIM.</div>
   </div>
 
-  <div class="sim-body">
-    <div class="foto-area">
-      <img id="fotoSIM">
-      <div class="kosong" id="kosong">Belum ada foto.<br>Tambahkan foto SIM.</div>
-    </div>
-    <div class="data-area">
-      <div class="nomor" id="t_nomor">- - -</div>
-      <div class="field"><label>Nama / Name</label><b id="t_nama">-</b></div>
-      <div class="field"><label>Tempat, Tgl Lahir</label><b id="t_lahir">-</b></div>
-      <div class="row2">
-        <div class="field"><label>Gol Darah</label><b id="t_darah">-</b></div>
-        <div class="field"><label>Jenis Kelamin</label><b id="t_jk">-</b></div>
-      </div>
-      <div class="field"><label>Alamat / Address</label><b id="t_alamat">-</b></div>
-      <div class="field"><label>Pekerjaan</label><b id="t_kerja">-</b></div>
-    </div>
-  </div>
-
-  <div class="sim-foot">
-    <div class="kecil">Diterbitkan Oleh / Issued By<b id="t_penerbit">-</b></div>
-    <div class="berlaku kecil">Berlaku s/d<b id="t_berlaku">-</b></div>
+  <div class="info">
+    <div class="full"><label>NAMA LENGKAP</label><b id="tampilNama">-</b></div>
+    <div><label>NOMOR SIM</label><b id="tampilNomor">-</b></div>
+    <div><label>MASA BERLAKU</label><b id="tampilBerlaku">-</b></div>
+    <div class="full"><label>ALAMAT</label><b id="tampilAlamat">-</b></div>
   </div>
 </div>
 
-<div class="form" id="formBox">
-  <label>NOMOR SIM (Sesuai kartu)</label><input id="in_nomor" placeholder="Isi sesuai SIM">
-  <label>NAMA LENGKAP</label><input id="in_nama" placeholder="Isi sesuai SIM">
-  <label>TEMPAT, TGL LAHIR</label><input id="in_lahir" placeholder="Contoh: SENGGANG, 26-03-2007">
-  <label>GOLONGAN DARAH</label><input id="in_darah" placeholder="Contoh: O">
-  <label>JENIS KELAMIN</label><input id="in_jk" placeholder="Contoh: PRIA">
-  <label>ALAMAT</label><input id="in_alamat" placeholder="Isi sesuai SIM">
-  <label>PEKERJAAN</label><input id="in_kerja" placeholder="Contoh: PELAJAR / MAHASISWA">
-  <label>DITERBITKAN OLEH</label><input id="in_penerbit" placeholder="Contoh: POLRESTA PONTIANAK">
-  <label>MASA BERLAKU</label><input id="in_berlaku" placeholder="Contoh: 11-06-2030">
+<div class="form-box">
+  <label>NAMA LENGKAP (Sesuai SIM)</label>
+  <input type="text" id="inputNama" placeholder="Contoh: Ahmad ...">
+  <br><br>
+  <label>NOMOR SIM</label>
+  <input type="text" id="inputNomor" placeholder="Contoh: 1234567890">
+  <br><br>
+  <label>MASA BERLAKU</label>
+  <input type="text" id="inputBerlaku" placeholder="Contoh: 12 - 12 - 2029">
+  <br><br>
+  <label>ALAMAT (Sesuai KTP)</label>
+  <input type="text" id="inputAlamat" placeholder="Contoh: Ngabang, Kalimantan Barat">
 </div>
 
-<label for="pilihFoto" class="btn btn-merah" style="text-align:center;">📷 PILIH FOTO SIM (Depan)</label>
-<input type="file" id="pilihFoto" accept="image/*">
-<button class="btn btn-hijau" onclick="simpan()">💾 SIMPAN DI HP INI</button>
-<button class="btn btn-putih" onclick="modePolisi()">👮 MODE TAMPIL KE PETUGAS</button>
+<label for="pilihFoto" class="btn btn-blue" style="text-align:center;">📷 AMBIL / PILIH FOTO SIM</label>
+<input type="file" id="pilihFoto" accept="image/*" capture="environment">
+<button class="btn btn-blue" onclick="simpanSemua()">💾 SIMPAN DATA</button>
+<button class="btn btn-white" onclick="modePolisi()">👮 MODE TAMPIL KE PETUGAS</button>
+<button class="btn btn-red" onclick="hapusData()">Hapus Data</button>
 
-<div class="note" id="catatan"><b>Penting:</b> Ini adalah salinan digital untuk mempermudah pemeriksaan. Tetap wajib membawa SIM asli sesuai aturan. Jangan bagikan tangkapan layar SIM ke orang lain, karena berisi data pribadi.</div>
+<div class="note" id="catatan">
+  <b>Catatan Penting:</b><br>
+  Dokumen ini merupakan salinan digital untuk mempermudah pemeriksaan. Tetap wajib membawa dokumen asli sesuai peraturan lalu lintas yang berlaku. Data hanya tersimpan di perangkat ini dan tidak diunggah ke internet.
+</div>
+
+<p class="footer">Data tersimpan aman di perangkat ini • Privasi Terjaga</p>
 
 <script>
-  let tempFoto = null;
   const fotoEl = document.getElementById('fotoSIM');
-  const kosongEl = document.getElementById('kosong');
-  function tampilkan(d){
-    if(d.foto){ fotoEl.src=d.foto; fotoEl.style.display='block'; kosongEl.style.display='none'; }
-    document.getElementById('t_nomor').innerText = d.nomor || '- - -';
-    document.getElementById('t_nama').innerText = d.nama || '-';
-    document.getElementById('t_lahir').innerText = d.lahir || '-';
-    document.getElementById('t_darah').innerText = d.darah || '-';
-    document.getElementById('t_jk').innerText = d.jk || '-';
-    document.getElementById('t_alamat').innerText = d.alamat || '-';
-    document.getElementById('t_kerja').innerText = d.kerja || '-';
-    document.getElementById('t_penerbit').innerText = d.penerbit || '-';
-    document.getElementById('t_berlaku').innerText = d.berlaku || '-';
+  const emptyEl = document.getElementById('emptyText');
+  let tempFoto = null;
+
+  function loadData() {
+    const data = JSON.parse(localStorage.getItem('dompetSIMC') || '{}');
+    if (data.foto) { fotoEl.src = data.foto; fotoEl.style.display = 'block'; emptyEl.style.display = 'none'; }
+    if (data.nama) document.getElementById('tampilNama').innerText = data.nama;
+    if (data.nomor) document.getElementById('tampilNomor').innerText = data.nomor;
+    if (data.berlaku) document.getElementById('tampilBerlaku').innerText = data.berlaku;
+    if (data.alamat) document.getElementById('tampilAlamat').innerText = data.alamat;
+    document.getElementById('inputNama').value = data.nama || '';
+    document.getElementById('inputNomor').value = data.nomor || '';
+    document.getElementById('inputBerlaku').value = data.berlaku || '';
+    document.getElementById('inputAlamat').value = data.alamat || '';
   }
-  function muat(){
-    const d = JSON.parse(localStorage.getItem('simC_pas') || '{}');
-    tampilkan(d);
-    document.getElementById('in_nomor').value = d.nomor || '';
-    document.getElementById('in_nama').value = d.nama || '';
-    document.getElementById('in_lahir').value = d.lahir || '';
-    document.getElementById('in_darah').value = d.darah || '';
-    document.getElementById('in_jk').value = d.jk || '';
-    document.getElementById('in_alamat').value = d.alamat || '';
-    document.getElementById('in_kerja').value = d.kerja || '';
-    document.getElementById('in_penerbit').value = d.penerbit || '';
-    document.getElementById('in_berlaku').value = d.berlaku || '';
-  }
-  muat();
-  document.getElementById('pilihFoto').onchange = function(e){
-    const f = e.target.files[0]; const r = new FileReader();
-    r.onload = function(ev){ tempFoto = ev.target.result; fotoEl.src = tempFoto; fotoEl.style.display='block'; kosongEl.style.display='none'; };
-    r.readAsDataURL(f);
-  };
-  function simpan(){
-    const lama = JSON.parse(localStorage.getItem('simC_pas') || '{}');
-    const d = {
-      foto: tempFoto || lama.foto || '',
-      nomor: document.getElementById('in_nomor').value,
-      nama: document.getElementById('in_nama').value,
-      lahir: document.getElementById('in_lahir').value,
-      darah: document.getElementById('in_darah').value,
-      jk: document.getElementById('in_jk').value,
-      alamat: document.getElementById('in_alamat').value,
-      kerja: document.getElementById('in_kerja').value,
-      penerbit: document.getElementById('in_penerbit').value,
-      berlaku: document.getElementById('in_berlaku').value
+  loadData();
+
+  document.getElementById('pilihFoto').onchange = function(e) {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      tempFoto = ev.target.result;
+      fotoEl.src = tempFoto;
+      fotoEl.style.display = 'block';
+      emptyEl.style.display = 'none';
     };
-    localStorage.setItem('simC_pas', JSON.stringify(d));
-    tampilkan(d);
-    alert('Berhasil disimpan di HP ini.');
+    reader.readAsDataURL(file);
+  };
+
+  function simpanSemua() {
+    const lama = JSON.parse(localStorage.getItem('dompetSIMC') || '{}');
+    const data = {
+      foto: tempFoto || lama.foto || '',
+      nama: document.getElementById('inputNama').value,
+      nomor: document.getElementById('inputNomor').value,
+      berlaku: document.getElementById('inputBerlaku').value,
+      alamat: document.getElementById('inputAlamat').value
+    };
+    localStorage.setItem('dompetSIMC', JSON.stringify(data));
+    loadData();
+    alert('Data berhasil disimpan di perangkat ini.');
   }
-  function modePolisi(){
-    document.getElementById('formBox').style.display='none';
-    document.getElementById('catatan').style.display='none';
-    window.scrollTo({top:0, behavior:'smooth'});
-    alert('Mode Tampil aktif. Tampilan sekarang bersih untuk ditunjukkan ke petugas.');
+
+  function modePolisi() {
+    // Sembunyikan form & tombol edit, biar enak dilihat petugas
+    document.querySelector('.form-box').style.display = 'none';
+    document.getElementById('catatan').style.display = 'none';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    alert('Mode Tampil aktif. Sekarang tampilannya bersih untuk ditunjukkan ke petugas. Refresh halaman untuk kembali ke mode edit.');
+  }
+
+  function hapusData() {
+    if (confirm('Yakin ingin menghapus data SIM?')) {
+      localStorage.removeItem('dompetSIMC');
+      location.reload();
+    }
   }
 </script>
 </body>
