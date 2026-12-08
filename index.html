@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dompet Dokumen - SIM C</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #1a1a1a; padding: 16px; }
+  .header { text-align: center; margin-bottom: 16px; }
+  .header h1 { font-size: 20px; color: #0b3d91; }
+  .header p { font-size: 13px; color: #666; margin-top: 4px; }
+  
+  .sim-card { 
+    background: linear-gradient(135deg, #0b3d91, #1a6fd4); 
+    color: white; border-radius: 18px; padding: 18px; 
+    max-width: 420px; margin: 0 auto; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative; overflow: hidden;
+  }
+  .sim-card::after { content: "SIM C"; position: absolute; right: 14px; top: 10px; font-size: 42px; font-weight: 900; opacity: 0.15; letter-spacing: 2px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; }
+  .top-row span { font-size: 11px; letter-spacing: 1px; background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; }
+  .sim-card h2 { font-size: 18px; margin: 14px 0 2px; }
+  .sim-card p.sub { font-size: 12px; opacity: 0.85; }
+  
+  .photo-box { background: white; border-radius: 12px; padding: 8px; margin-top: 14px; }
+  .photo-box img { width: 100%; border-radius: 8px; display: none; max-height: 260px; object-fit: cover; }
+  .photo-box .empty { color: #888; font-size: 13px; padding: 28px 10px; text-align: center; }
+  
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .info div { background: rgba(255,255,255,0.15); padding: 10px; border-radius: 10px; }
+  .info label { font-size: 10px; opacity: 0.8; display: block; }
+  .info b { font-size: 14px; display: block; margin-top: 2px; }
+  .info .full { grid-column: span 2; }
+
+  .btn { width: 100%; max-width: 420px; margin: 10px auto 0; display: block; padding: 13px; border-radius: 12px; border: none; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-blue { background: #0b3d91; color: white; }
+  .btn-white { background: white; color: #333; border: 1px solid #ddd; }
+  .btn-red { background: #fff0f0; color: #d00; border: 1px solid #ffcccc; }
+  
+  .note { max-width: 420px; margin: 14px auto; background: #fff8e1; border: 1px solid #ffe082; padding: 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.5; color: #5d4037; }
+  .footer { text-align: center; font-size: 11px; color: #999; margin-top: 12px; }
+  input[type="file"] { display: none; }
+  input[type="text"] { width: 100%; padding: 11px; border: 1px solid #ddd; border-radius: 10px; margin-top: 6px; font-size: 14px; }
+  .form-box { max-width: 420px; margin: 14px auto; background: white; padding: 14px; border-radius: 14px; }
+  .form-box label { font-size: 12px; font-weight: 700; color: #333; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>DOMPET DOKUMEN DIGITAL</h1>
+  <p>Salinan Dokumen Pribadi - Untuk Ditunjukkan Saat Pemeriksaan</p>
+</div>
+
+<div class="sim-card">
+  <div class="top-row">
+    <span>🇮🇩 REPUBLIK INDONESIA</span>
+    <span>SURAT IZIN MENGEMUDI</span>
+  </div>
+  <h2>SIM C</h2>
+  <p class="sub">Surat Izin Mengemudi Kendaraan Roda Dua</p>
+
+  <div class="photo-box">
+    <img id="fotoSIM" alt="Foto SIM C">
+    <div class="empty" id="emptyText">Belum ada foto SIM.<br>Silakan tambahkan foto bagian depan SIM.</div>
+  </div>
+
+  <div class="info">
+    <div class="full"><label>NAMA LENGKAP</label><b id="tampilNama">-</b></div>
+    <div><label>NOMOR SIM</label><b id="tampilNomor">-</b></div>
+    <div><label>MASA BERLAKU</label><b id="tampilBerlaku">-</b></div>
+    <div class="full"><label>ALAMAT</label><b id="tampilAlamat">-</b></div>
+  </div>
+</div>
+
+<div class="form-box">
+  <label>NAMA LENGKAP (Sesuai SIM)</label>
+  <input type="text" id="inputNama" placeholder="Contoh: Ahmad ...">
+  <br><br>
+  <label>NOMOR SIM</label>
+  <input type="text" id="inputNomor" placeholder="Contoh: 1234567890">
+  <br><br>
+  <label>MASA BERLAKU</label>
+  <input type="text" id="inputBerlaku" placeholder="Contoh: 12 - 12 - 2029">
+  <br><br>
+  <label>ALAMAT (Sesuai KTP)</label>
+  <input type="text" id="inputAlamat" placeholder="Contoh: Ngabang, Kalimantan Barat">
+</div>
+
+<label for="pilihFoto" class="btn btn-blue" style="text-align:center;">📷 AMBIL / PILIH FOTO SIM</label>
+<input type="file" id="pilihFoto" accept="image/*" capture="environment">
+<button class="btn btn-blue" onclick="simpanSemua()">💾 SIMPAN DATA</button>
+<button class="btn btn-white" onclick="modePolisi()">👮 MODE TAMPIL KE PETUGAS</button>
+<button class="btn btn-red" onclick="hapusData()">Hapus Data</button>
+
+<div class="note" id="catatan">
+  <b>Catatan Penting:</b><br>
+  Dokumen ini merupakan salinan digital untuk mempermudah pemeriksaan. Tetap wajib membawa dokumen asli sesuai peraturan lalu lintas yang berlaku. Data hanya tersimpan di perangkat ini dan tidak diunggah ke internet.
+</div>
+
+<p class="footer">Data tersimpan aman di perangkat ini • Privasi Terjaga</p>
+
+<script>
+  const fotoEl = document.getElementById('fotoSIM');
+  const emptyEl = document.getElementById('emptyText');
+  let tempFoto = null;
+
+  function loadData() {
+    const data = JSON.parse(localStorage.getItem('dompetSIMC') || '{}');
+    if (data.foto) { fotoEl.src = data.foto; fotoEl.style.display = 'block'; emptyEl.style.display = 'none'; }
+    if (data.nama) document.getElementById('tampilNama').innerText = data.nama;
+    if (data.nomor) document.getElementById('tampilNomor').innerText = data.nomor;
+    if (data.berlaku) document.getElementById('tampilBerlaku').innerText = data.berlaku;
+    if (data.alamat) document.getElementById('tampilAlamat').innerText = data.alamat;
+    document.getElementById('inputNama').value = data.nama || '';
+    document.getElementById('inputNomor').value = data.nomor || '';
+    document.getElementById('inputBerlaku').value = data.berlaku || '';
+    document.getElementById('inputAlamat').value = data.alamat || '';
+  }
+  loadData();
+
+  document.getElementById('pilihFoto').onchange = function(e) {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      tempFoto = ev.target.result;
+      fotoEl.src = tempFoto;
+      fotoEl.style.display = 'block';
+      emptyEl.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  };
+
+  function simpanSemua() {
+    const lama = JSON.parse(localStorage.getItem('dompetSIMC') || '{}');
+    const data = {
+      foto: tempFoto || lama.foto || '',
+      nama: document.getElementById('inputNama').value,
+      nomor: document.getElementById('inputNomor').value,
+      berlaku: document.getElementById('inputBerlaku').value,
+      alamat: document.getElementById('inputAlamat').value
+    };
+    localStorage.setItem('dompetSIMC', JSON.stringify(data));
+    loadData();
+    alert('Data berhasil disimpan di perangkat ini.');
+  }
+
+  function modePolisi() {
+    // Sembunyikan form & tombol edit, biar enak dilihat petugas
+    document.querySelector('.form-box').style.display = 'none';
+    document.getElementById('catatan').style.display = 'none';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    alert('Mode Tampil aktif. Sekarang tampilannya bersih untuk ditunjukkan ke petugas. Refresh halaman untuk kembali ke mode edit.');
+  }
+
+  function hapusData() {
+    if (confirm('Yakin ingin menghapus data SIM?')) {
+      localStorage.removeItem('dompetSIMC');
+      location.reload();
+    }
+  }
+</script>
+</body>
+</html>
